@@ -127,6 +127,7 @@ button[disabled]{opacity:.35;cursor:default}
 .accs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.accs>div{background:var(--up);border-radius:14px;padding:1em;display:grid;gap:.4em;align-content:start}
 #lz,#dv{width:100%;height:auto;border-radius:14px;background:#fff1e6;display:block}#lz{touch-action:none}#dv{max-height:66vh;object-fit:contain;width:auto;max-width:100%;margin:auto}
 @media(min-width:801px){.dbj{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}.hk{font-size:2em;font-weight:800;color:var(--g);white-space:pre-wrap}.cls button[data-cc]{width:52px;min-height:48px;padding:0;border:3px solid var(--dim)}.cls .on{outline:4px solid var(--g)}
+.pz{display:grid;gap:4px;font-size:max(13px,.7em)}.pz>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.7fr) repeat(3,minmax(0,1.2fr));gap:4px}.pz span{display:flex;align-items:center;gap:8px;line-height:1.1}.pz .av{width:min(5.2vh,44px);flex:none}.pz small{font-weight:400;color:var(--dim)}.pz i{font-style:normal;background:var(--deep);border-radius:6px;display:grid;place-items:center;text-align:center;line-height:1.15;padding:2px 6px;color:var(--dim)}.pz .si{background:var(--up);color:var(--ink);font-weight:600}.pz .nu{background:var(--g);color:#22041b;font-weight:800}.ph0 b{text-align:center;color:var(--g)}
 [hidden]{display:none!important}
 </style>
 <main id="tv"><header><h3 id="hd">El crimen de las uvas</h3><div class="pts" id="pt"></div></header><section id="ts"></section><div id="gd"></div></main>
@@ -207,6 +208,9 @@ const F3=[['hace todo con la mano derecha','pasó el apagón en la despensa con 
 ['hace todo con la mano derecha','estuvo en el cuadro de luces con Bandeja de 00:06 a 00:15','no pisó la cocina en toda la noche','tiene un título de piloto auténtico: Baldomero estuvo en su graduación'],
 ['hace todo con la mano derecha','estaba en el sofá con una uva atragantada, y oyó alejarse los pasos de Doc','no pisó la cocina, y notó que Doc volvió con las manos heladas','se había prometido en secreto con Baldomero esa misma semana'],
 ['hace todo con la mano izquierda','estuvo en el cuadro de luces con el Comandante Brújula de 00:06 a 00:15','entró y salió de la cocina toda la noche, y Pliego no se levantó del salón','ganó la Lotería el día 22 y ya había dimitido']];
+const OB=['Es una persona zurda','No tiene coartada en el apagón','Entró en la cocina después de las 23:00','Tenía un motivo sin resolver'],OC=['¿Zurdo?','¿Coartada?','¿Cocina?','¿Motivo?'],
+QQ=['¿Con qué mano lo haces todo?','¿Dónde estabas en el apagón y quién te vio?','¿Entraste en la cocina después de las once?','¿Qué ganabas o perdías con su muerte?'],
+S3=[['Derecha','Con Chef en la despensa','Sí, a las 23:20','No hereda nada'],['Izquierda','Salió a por agua, sin testigos','Sí, a las 23:50','Tenía algo pendiente: «su título»'],['Derecha','Con Trufa en la despensa','Sí, toda la noche','Ya recuperó su receta'],['Izquierda','En el baño, sin testigos','No','Ya había pactado su deuda'],['Izquierda','En directo, sin cortes','Sí, a las 23:35','Pierde a su patrocinador'],['Derecha','Con Bandeja en las luces','No','Su título es auténtico'],['Derecha','En el sofá, sin aire','No','Iban a casarse'],['Izquierda','Con Brújula en las luces','Sí, toda la noche','Ya había dimitido']];
 const NT=[['Baldomero:','te espero a solas','en tu biblioteca','cinco minutos después','de las campanadas.'],['Aviso del servicio:','falta una tableta','de turrón duro','en el congelador','de la cocina.'],['Lista de la fiesta:','doce uvas por persona,','cava bien frío','y una cubitera nueva','para el salón.'],['Aviso urgente:','alguien ha tocado','los plomos y la luz','puede irse justo','después de cenar.']],MIX=[[3,0,4,2,1],[2,4,1,0,3],[4,1,3,0,2],[1,3,0,4,2]];
 const X={
 tri:{t:'Trivial',s:25,h:'Una ruleta elige el tema y un dado, la dificultad: de 1 a 3 puntos. Responde en tu móvil quien tenga el turno.'},
@@ -301,13 +305,14 @@ const tag=(s,G)=>{const p=G.pk;return(s.x=='tri')&&p?TP[p.tp]+' · '+LV[lvl(p)-1
 const tn=t=>`<b class="tn" style="background:${TC[t]}">${T[t]}</b>`,nm=p=>p?esc(p.n):'';
 const mem=(G,t)=>G.pl.filter(p=>p.t==t),teams=G=>[0,1,2,3].filter(t=>mem(G,t).length);
 const sum=(G,t)=>G.tr.reduce((n,x)=>n+x[t],0),pass=(G,a,t)=>sum(G,t)>=MIN*(a+1),ncif=(G,t)=>Math.min(4,Math.floor(sum(G,t)/MIN));
+const pizarra=(G,ult)=>`<div class="pz"><div class="ph0"><span></span>${OC.map(x=>`<b>${x}</b>`).join('')}</div>${C.map((c,i)=>{const q=G.pl.find(x=>x.c==i),b=(G.bo||{})[i]||[];return`<div><span>${av(i)}<b>${q?nm(q)+'<br><small>'+c.n+'</small>':c.n}</b></span>${[0,1,2,3].map(k=>`<i class="${ult&&ult.c==i&&ult.q==k?'nu':b.includes(k)?'si':''}">${b.includes(k)?S3[i][k]:'?'}</i>`).join('')}</div>`}).join('')}</div>`;
 const mejor=(G,a,t)=>G.tr[a][t]>0&&G.tr[a][t]==Math.max(...teams(G).map(x=>G.tr[a][x]));
 const hit=(G,t)=>(G.ac[t]||[]).reduce((n,v,i)=>n+(v===SOL[i]?[10,5,5][i]:0),0);
 const score=(G,t)=>sum(G,t)+(G.bx==t?5:0)-3*G.bu[t].length,total=(G,t)=>score(G,t)+hit(G,t)+2*mem(G,t).filter(p=>p.m==1).length;
 
 /* ================= TELE: dirige la partida ================= */
 let H=null,net=null,tick=0,aud=null,lastR='';
-const nueva=()=>({v:1,code:'',i:-1,sub:'play',at:0,pa:0,pl:[],ack:{},plan:[],s:{k:'lobby'},turn:'',pk:null,used:[],res:null,tr:[0,1,2,3].map(()=>[0,0,0,0]),rs:[0,1,2,3].map(()=>[0,0,0,0]),ac:[[],[],[],[]],rd:[0,0,0,0],bu:[[],[],[],[]],bx:-1,sf:0,n:0});
+const nueva=()=>({v:1,code:'',i:-1,sub:'play',at:0,pa:0,pl:[],ack:{},plan:[],s:{k:'lobby'},turn:'',pk:null,used:[],res:null,tr:[0,1,2,3].map(()=>[0,0,0,0]),rs:[0,1,2,3].map(()=>[0,0,0,0]),ac:[[],[],[],[]],rd:[0,0,0,0],bu:[[],[],[],[]],bx:-1,sf:0,n:0,bo:{},pre:null});
 const bip=(...f)=>{if(aud)f.forEach((q,i)=>{const o=aud.createOscillator(),g=aud.createGain(),t=aud.currentTime+i*.13;o.frequency.value=q;o.type='triangle';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(aud.destination);o.start(t);o.stop(t+.25)})};
 function build(G){const P=[],ts=teams(G),cnt={},vis=[],ord={};
 ts.forEach(t=>{let L;do L=baraja([...JG]);while(L.indexOf('men')<4);ord[t]=L;cnt[t]=0});
@@ -316,13 +321,14 @@ for(let r=0;r<NR;r++){const a=r>>1;if(r%2==0){P.push({k:'ev',a},{k:'ficha',a});t
 ts.forEach((_,i)=>{const v=(i+r)%ts.length,t=ts[v],x=ord[t][r],o={a,t,m:cnt[t]++,x,v,r};P.push({...o,k:'gira'});if(!vis.includes(x)){vis.push(x);P.push({k:'intro',a,x,r})}if(x=='tri')P.push({...o,k:'spin'});if(x=='esc')P.push({...o,k:'see'});P.push({...o,k:'q'})});
 if(r%2)P.push({k:'premio',a})}
 P.push({k:'safei'},{k:'safe'},{k:'acc'},{k:'show'},{k:'why'},{k:'rev'},{k:'mis'},{k:'end'});return P}
-const DUR={gira:25,ask:45,spin:25,see:12,safe:60,acc:180,mis:45},MAN=['rules','ev','ficha','intro','premio','safei','show','why','rev'],man=s=>MAN.includes(s.k);
+const DUR={gira:25,ask:60,spin:25,see:12,safe:60,acc:180,mis:45},MAN=['rules','ev','ficha','intro','premio','safei','show','why','rev'],man=s=>MAN.includes(s.k);
 const orden=G=>[...teams(G)].sort((x,y)=>sum(G,y)-sum(G,x));
 function quien(G){const s=G.s;if(s.t>=0){const m=mem(G,s.t);return m.length?m[s.m%m.length].id:''}if(s.k=='safe'){const o=orden(G),t=o[G.sf%o.length],m=mem(G,t);return m[Math.floor(G.sf/o.length)%m.length].id}return''}
 function go(){const G=H;G.i++;G.s=G.plan[G.i];
-if(!G.s)G.s={k:'end'};const s=G.s;G.sub='play';G.res=null;if(s.k=='spin')G.pk=null;if(s.x=='dib'&&s.k=='q'){const f=DW.map((_,i)=>i).filter(i=>!G.used.includes('d'+i));G.w=f[rnd(f.length)];G.used.push('d'+G.w);trz=[]}
+if(!G.s)G.s={k:'end'};const s=G.s;G.sub='play';G.res=null;G.pre=null;if(s.k=='spin')G.pk=null;if(s.x=='dib'&&s.k=='q'){const f=DW.map((_,i)=>i).filter(i=>!G.used.includes('d'+i));G.w=f[rnd(f.length)];G.used.push('d'+G.w);trz=[]}
 G.at=s.k=='end'||man(s)?0:Date.now()+(s.k=='q'?X[s.x].s:DUR[s.k])*1000;G.turn=quien(G);if(G.turn)bip(520,780);pubs()}
 const baraja=L=>{for(let i=L.length-1;i>0;i--){const j=rnd(i+1);[L[i],L[j]]=[L[j],L[i]]}return L};
+function anota(){const G=H,{c,q}=G.pre;G.bo[c]=[...(G.bo[c]||[]),q];G.sub='res';G.at=Date.now()+7000;bip(600,800);pubs()}
 function sortea(){H.sub='res';H.at=Date.now()+5800;pubs()}
 function gira(){const G=H,d=1+rnd(6),l=Math.ceil(d/2)-1;let tp=rnd(6),f=[];for(let k=0;k<6;k++){f=TQ[tp][l].map((_,i)=>i).filter(i=>!G.used.includes(tp+'-'+l+'-'+i));if(f.length)break;tp=(tp+1)%6}
 const q=f.length?f[rnd(f.length)]:0;G.used.push(tp+'-'+l+'-'+q);G.pk={d,tp,q,r:rnd(4)};G.sub='res';G.at=Date.now()+6500;pubs()}
@@ -335,7 +341,7 @@ if(o.cl)trz=[];else{const z=o.z.slice(0,400).map(x=>Math.min(1,Math.max(0,+x||0)
 function pinta(cv,L){if(!cv)return;const x=cv.getContext('2d'),w=cv.width,h=cv.height;x.fillStyle='#fff1e6';x.fillRect(0,0,w,h);x.lineWidth=w/75;x.lineCap=x.lineJoin='round';
 for(const t of L){x.strokeStyle=t.c;x.beginPath();x.moveTo(t.z[0]*w,t.z[1]*h);for(let i=0;i<t.z.length;i+=2)x.lineTo(t.z[i]*w+.1,t.z[i+1]*h);x.stroke()}}
 function pasaCaja(){const G=H;G.sf++;if(G.sf>=orden(G).length*3)return go();G.turn=quien(G);G.at=Date.now()+DUR.safe*1000;bip(300,200);pubs()}
-function timeout(){const G=H,s=G.s;if(G.sub=='res')return go();if(s.k=='spin')return gira();if(s.k=='gira')return sortea();if(s.k=='q')return juzga(null);if(s.k=='safe')return pasaCaja();go()}
+function timeout(){const G=H,s=G.s;if(G.sub=='res')return go();if(G.sub=='resp')return anota();if(s.k=='spin')return gira();if(s.k=='gira')return sortea();if(s.k=='q')return juzga(null);if(s.k=='safe')return pasaCaja();go()}
 function accion(m){const G=H;if(!m||typeof m.p!='string'||m.p.length>20)return;if(G.ack[m.p]>=m.n){pubs();return}G.ack[m.p]=+m.n||0;
 const a=m.a||{},p=G.pl.find(x=>x.id==m.p),s=G.s,my=G.turn==m.p&&G.sub=='play'&&!G.pa;
 if(a.k=='join'&&G.i<0){const c=a.c|0,t=a.t|0;if(c>=0&&c<8&&t>=0&&t<4&&!G.pl.some(x=>x.c==c&&x.id!=m.p)&&mem(G,t).filter(x=>x.id!=m.p).length<2){const o={id:m.p,n:String(a.nm||'').trim().slice(0,14)||C[c].n,c,t};if(p)Object.assign(p,o);else G.pl.push(o);bip(600)}}
@@ -344,11 +350,13 @@ else if(a.k=='acc'&&s.k=='acc'&&p&&!G.rd[p.t]){const j=a.j|0;if(j>=0&&j<3)G.ac[p
 else if(a.k=='rdy'&&s.k=='acc'&&p&&[0,1,2].every(j=>G.ac[p.t][j]>=0)){G.rd[p.t]=1;if(teams(G).every(t=>G.rd[t]))return go()}
 else if(a.k=='mis'&&s.k=='mis'&&p){p.m=a.v?1:2;if(G.pl.every(x=>x.m))return go()}
 else if(my&&s.k=='q'&&s.x=='dib'){if(a.k=='hit'){const g=G.pl.find(x=>x.c==(a.c|0));if(g&&g.t!=s.t){G.tr[s.a][g.t]+=2;G.tr[s.a][s.t]+=2;G.res={ok:true,v:-1,g:g.c};G.sub='res';G.at=Date.now()+6000;bip(660,880,1100);return pubs()}}}
-else if(my){if(a.k=='next'&&s.k=='ask')return go();if(a.k=='spin'&&s.k=='spin')return gira();if(a.k=='spin'&&s.k=='gira')return sortea();if(a.k=='ans'&&s.k=='q')return juzga(a.v??-2);
+else if(s.k=='ask'&&G.turn==m.p&&G.sub=='resp'&&!G.pa){if(a.k=='next')return anota()}
+else if(my&&s.k=='ask'){if(a.k=='pre'){const c=a.c|0,q=a.q|0;if(c>=0&&c<8&&q>=0&&q<=s.a&&!(G.bo[c]||[]).includes(q)&&!mem(G,s.t).some(x=>x.c==c)){G.pre={c,q};const o=G.pl.find(x=>x.c==c);if(!o)return anota();G.sub='resp';G.turn=o.id;G.at=Date.now()+45000;bip(520,780);return pubs()}}}
+else if(my){if(a.k=='spin'&&s.k=='spin')return gira();if(a.k=='spin'&&s.k=='gira')return sortea();if(a.k=='ans'&&s.k=='q')return juzga(a.v??-2);
 if(s.k=='safe'){if(a.k=='buy'){const d=a.v|0;if(d>=0&&d<4&&!G.bu[p.t].includes(d)&&!pass(G,d,p.t))G.bu[p.t].push(d)}
 if(a.k=='code'){if(nrm(a.v)==CAJA){G.bx=p.t;G.sub='res';G.at=Date.now()+15000;bip(660,880,1100,1320)}else return pasaCaja()}}}
 pubs()}
-function pubs(){const G=H;G.n++;LS('uvas-host2',G);const{plan,used,...o}=G;net&&net.pub(base(G.code)+'/s',o,true);tv()}
+function pubs(){const G=H;G.n++;LS('uvas-host3',G);const{plan,used,...o}=G;net&&net.pub(base(G.code)+'/s',o,true);tv()}
 function host(re){document.title='El crimen de las uvas';try{aud=new(window.AudioContext||window.webkitAudioContext)}catch(e){}
 $('home').style.display='none';$('tv').style.display='grid';H=re||nueva();wake();
 const conecta=b=>{if(net)net.end();if(!re)H.code='ABC'[b]+Array.from({length:4},()=>'BCDFGHJKLMNPQRSTVWXZ'[rnd(20)]).join('');let ok=false;
@@ -357,18 +365,19 @@ conecta(re?'ABC'.indexOf(H.code[0]):0);if(re&&H.at)H.at=Math.max(H.at,Date.now()
 let last=Date.now(),hb=0;tick=setInterval(()=>{const n=Date.now();if(H.pa)H.at+=n-last;last=n;if(!H.at&&$('tm'))$('tm').textContent='';if(H.at){const l=Math.max(0,Math.ceil((H.at-n)/1000));if($('tm'))$('tm').textContent=H.sub=='res'?'':l>60?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):l;if(!H.pa&&n>=H.at&&net.up())timeout()}if(n-hb>4000){hb=n;const{plan,used,...o}=H;net.pub(base(H.code)+'/s',o,true)}},250)}
 const guia=(G,s,p)=>{const w=p?`${nm(p)}, `:'',pair=p&&mem(G,p.t).length>1;
 if(s.k=='lobby')return teams(G).length>1?'¿Estáis todos? Pulsad «Empezar» en esta pantalla.':G.pl.length?'Esperando jugadores. Hacen falta al menos dos equipos.':'Escanead el código con la cámara del móvil para entrar.';
+if(s.k=='ask')return G.sub=='resp'?w+'responde en voz alta. ¡Con teatro!':G.sub=='res'?'Apuntado en la pizarra.':w+'elige en tu móvil a quién interrogar.';
 if(G.sub=='res'&&s.k!='spin'&&s.k!='gira')return s.k=='safe'?'¡Caja abierta!':G.res&&G.res.ok?'¡Correcto! Seguimos…':'Seguimos con el siguiente turno…';
 return{rules:'Leedlo con calma: aquí no corre el tiempo.',ev:'Que alguien lea la prueba en voz alta.',ficha:'Todos: leed en secreto la información nueva de vuestro móvil.',ask:w+'pregunta en voz alta a quien quieras.'+(pair?' Tu pareja también puede preguntar.':''),intro:'Cuando todos lo entendáis, empezamos. El turno pasa a los móviles.',spin:G.sub=='res'?'¡Atención a lo que sale!':w+'gira otra vez para elegir el tema.',see:'Todos: memorizad la habitación.',q:s.x=='dib'?w+'dibuja en tu móvil. Los demás, ¡gritad lo que es!':w+'responde en tu móvil.'+(pair?' Tu pareja puede ayudarte.':' Los demás, en espera.'),gira:G.sub=='res'?'¡A ver qué juego sale!':w+'gira la ruleta de juegos desde tu móvil.',premio:'Mirad el móvil: puede que tengáis premio.',safei:'Cuando estéis listos, vamos a por la caja.',safe:w+'escribe el código en tu móvil. Un solo intento.',acc:'Todos los equipos: elegid vuestra acusación en el móvil.',show:'¿Queréis saber la verdad?',why:'Redoble de tambores…',rev:'¡Misterio resuelto!',mis:'Todos: confesad en el móvil si cumplisteis la misión secreta.',end:'¡Feliz año nuevo!'}[s.k]||''};
 function tv(){const G=H,s=G.s,a=s.a,p=G.pl.find(x=>x.id==G.turn),res=G.sub=='res';let h='';
-const key=JSON.stringify([s,G.sub,G.turn,G.pl,G.tr,G.rs,G.res,G.pk,G.rd,G.bu,G.bx,G.sf,G.code]);if(key==lastR)return;lastR=key;
+const key=JSON.stringify([s,G.sub,G.turn,G.pl,G.tr,G.rs,G.res,G.pk,G.rd,G.bu,G.bx,G.sf,G.code,G.bo,G.pre]);if(key==lastR)return;lastR=key;
 $('pt').innerHTML=G.i<1?'':teams(G).map(t=>`<span style="background:${TC[t]}">${T[t]} ${s.k=='end'?total(G,t):score(G,t)}</span>`).join('');
 $('hd').textContent=s.r>=0?'Ronda '+(s.r+1)+' de '+NR:'El crimen de las uvas';
 const url=location.href.split('#')[0]+'#'+G.code;
 if(s.k=='lobby')h=`<div class="two"><div style="justify-items:center;text-align:center"><div class="qr" id="qr"></div><p>o entrad en <b>${esc(url.replace(/^https?:\/\//,'').split('#')[0])}</b><br>con el código</p><div class="cd">${esc(G.code)}</div></div><div><h2>¿Quién juega?</h2><div class="join">${C.map((c,i)=>{const q=G.pl.find(x=>x.c==i);return`<div class="${q?'':'off'}">${av(i)}<b>${q?nm(q):c.n}</b>${q?'<br>'+tn(q.t):''}</div>`}).join('')}</div></div></div>`;
-if(s.k=='rules')h=`<h2>${G.pl.length==8?'Uno de vosotros lo hizo. Y todavía no lo sabe.':'Alguien de la villa lo hizo. Quizá uno de vosotros.'}</h2><div class="two" style="align-items:start"><div><p><b class="ok2">1. Juega.</b> En tu turno giras una ruleta y sale un juego al azar. Si aciertas, tu equipo gana puntos.</p><p><b class="ok2">2. Consigue cifras.</b> Cada ${MIN} puntos ganáis una cifra de la caja fuerte. Hay cuatro.</p></div><div><p><b class="ok2">3. Investiga.</b> De vez en cuando saldrá una pista del crimen y podréis haceros preguntas. Si te preguntan algo que pone en tu ficha, no puedes mentir.</p><p><b class="ok2">4. Acusa.</b> Al final, decid quién fue, con qué y por qué. Es lo que más puntos da.</p></div></div>`;
-if(s.k=='ev')h=`<div class="two"><div>${A[a].g}</div><div><p class="ok2"><b>Nueva pista del crimen</b></p><h2>${A[a].t}</h2>${A[a].x.map(x=>`<p>${x}</p>`).join('')}</div></div>`;
+if(s.k=='rules')h=`<h2>${G.pl.length==8?'Uno de vosotros lo hizo. Y todavía no lo sabe.':'Alguien de la villa lo hizo. Quizá uno de vosotros.'}</h2><div class="two" style="align-items:start"><div><p><b class="ok2">1. Juega.</b> En tu turno giras una ruleta y sale un juego al azar. Si aciertas, tu equipo gana puntos.</p><p><b class="ok2">2. Consigue cifras.</b> Cada ${MIN} puntos ganáis una cifra de la caja fuerte. Hay cuatro.</p></div><div><p><b class="ok2">3. Investiga.</b> Cada pista del crimen dice una cosa del culpable. Hay cuatro. Interrogad para saber quién las cumple todas: las respuestas se apuntan en la pizarra.</p><p><b class="ok2">4. Acusa.</b> Al final, decid quién fue, con qué y por qué. Es lo que más puntos da.</p></div></div>`;
+if(s.k=='ev')h=`<div class="two"><div>${A[a].g}</div><div><p class="ok2"><b>Nueva pista del crimen</b></p><h2>${A[a].t}</h2>${A[a].x.map(x=>`<p>${x}</p>`).join('')}<p class="say"><b>Quien lo hizo…</b><span class="ok2"><b>${OB[a]}.</b></span></p></div></div>`;
 if(s.k=='ficha')h=`<h2>Información secreta</h2><p style="font-size:1.25em">Mirad el móvil sin enseñarlo. Las parejas pueden cuchichear.</p>`;
-if(s.k=='ask')h=`<h2>Pregunta ${T[s.t]}</h2><p style="font-size:1.25em">Por ejemplo: <b class="ok2">${A[a].q}</b></p>`;
+if(s.k=='ask'){const e=G.pre,o=e&&G.pl.find(x=>x.c==e.c);h=(e?`<h2 class="sm">${o?nm(o):C[e.c].n}: «${QQ[e.q]}»</h2>`:`<h2 class="sm">${tn(s.t)} ¿A quién interrogáis?</h2><p>Lo que sabemos del culpable: <b class="ok2">${OB.slice(0,a+1).join(' · ')}</b></p>`)+pizarra(G,res?e:null)}
 if(s.k=='intro')h=`<h2>${X[s.x].t}</h2><p style="font-size:1.3em;max-width:32em">${X[s.x].h}</p>`;
 if(s.k=='spin')h=`<div class="sp">${rueda(TP,WC)}<div id="dd">${die(6)}</div></div><h2 id="rz" role="status"></h2>`;
 if(s.k=='gira')h=`<p>${tn(s.t)} <b class="ok2">¿Qué juego tocará?</b></p><div class="sp">${rueda(JN,JC)}</div><h2 id="rz" role="status"></h2>`;
@@ -381,7 +390,7 @@ else h+=vis?`<div class="two vis ${s.x}"><div>${q.g}</div><div><h2 class="sm">${
 if(s.k=='premio'){const b=a<3?teams(G).filter(t=>mejor(G,a,t)):[];h=`<h2>¿Cómo vais?</h2><div class="lb">${teams(G).map(t=>{const n=ncif(G,t);return`<b>${T[t]}</b><div class="row" style="justify-content:start;flex-wrap:nowrap"><i style="background:${TC[t]}">${sum(G,t)}</i><b>${n} de 4 cifras</b></div>`}).join('')}</div><p>Cada ${MIN} puntos, una cifra de la caja fuerte. Quien tenga una nueva, que frote la pantalla del móvil.</p>${b.length?`<p>${b.map(tn).join(' ')} Mejor equipo de las dos últimas rondas: recibe una pista secreta en el móvil.</p>`:''}`}
 if(s.k=='safei')h=`<div class="two"><div>${saf(0)}</div><div><h2>La caja fuerte</h2><p>Dentro está el último secreto de Baldomero. Tenéis las cifras en el móvil, pero desordenadas.</p><p>Empieza el equipo con más puntos. Un intento por turno: si falla, pasa al siguiente.</p><p>Quien tenga el turno puede comprar las cifras que le falten por 3 puntos. Abrirla da 5 puntos y una pista final.</p></div></div>`;
 if(s.k=='safe')h=`<div class="two"><div>${saf(res)}</div><div><h2>${res?'¡'+T[G.bx]+' abre la caja!':'Turno de '+(p?T[p.t]:'')}</h2>${res?'<p>Gana 5 puntos y lee en su móvil lo que había dentro.</p>':'<div class="say"><b>Una tarjeta pegada a la caja dice:</b><p>«La primera cifra es la mitad de la segunda. La última es la más alta.»</p></div>'}</div></div>`;
-if(s.k=='acc')h=`<h2>Hora de acusar</h2><p style="font-size:1.25em">Quién fue, con qué y por qué. Hablad bajito: os puede oír el culpable.</p><div class="row" style="justify-content:start">${teams(G).map(t=>`<span>${tn(t)} ${G.rd[t]?'<b class="ok2">Lista</b>':'pensando…'}</span>`).join('')}</div>`;
+if(s.k=='acc')h=`<h2 class="sm">Hora de acusar: ¿quién cumple las cuatro?</h2>${pizarra(G)}<div class="row" style="justify-content:start">${teams(G).map(t=>`<span>${tn(t)} ${G.rd[t]?'<b class="ok2">Lista</b>':'pensando…'}</span>`).join('')}</div>`;
 if(s.k=='show')h=`<h2>Las acusaciones</h2><div class="accs">${teams(G).map(t=>{const c=G.ac[t];return`<div>${tn(t)}<h3>${c[0]>=0?C[c[0]]?.n:'Nadie'}</h3><p>${W[c[1]]||'Sin arma'}</p><p>${M[c[2]]||'Sin motivo'}</p></div>`}).join('')}</div>`;
 if(s.k=='why')h=WHY;if(s.k=='rev')h=REV();
 if(s.k=='mis')h=`<h2>Misiones secretas</h2><p style="font-size:1.25em">Contad vuestra misión en voz alta. Cada una cumplida vale 2 puntos.</p>${G.pl.map(q=>`<p>${tn(q.t)} <b>${nm(q)}:</b> ${C[q.c].m} ${q.m==1?'<b class="ok2">¡Cumplida!</b>':q.m?'No cumplida':''}</p>`).join('')}`;
@@ -395,7 +404,7 @@ addEventListener('keydown',e=>{if(H&&(e.key=='ArrowRight'||(e.key=='Enter'&&e.ta
 let aw=0;for(const ev of['pointermove','pointerdown'])addEventListener(ev,()=>{if(!H)return;$('ctl').classList.add('on');clearTimeout(aw);aw=setTimeout(()=>$('ctl').classList.remove('on'),3500)});
 $('cf').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 $('cp').onclick=()=>{H.pa=H.pa?0:1;$('cp').textContent=H.pa?'Seguir':'Pausa';pubs()};$('cs').onclick=()=>{if(H.i>=0&&H.s.k!='end')timeout()};
-let nn=0;$('cn').onclick=()=>{if(!nn){nn=1;$('cn').textContent='¿Seguro?';setTimeout(()=>{nn=0;$('cn').textContent='Nueva partida'},4000);return}try{localStorage.removeItem('uvas-host2')}catch(e){}location.hash='';location.reload()};
+let nn=0;$('cn').onclick=()=>{if(!nn){nn=1;$('cn').textContent='¿Seguro?';setTimeout(()=>{nn=0;$('cn').textContent='Nueva partida'},4000);return}try{localStorage.removeItem('uvas-host3')}catch(e){}location.hash='';location.reload()};
 
 /* ================= MÓVIL: obedece a la tele ================= */
 let R=LS('uvas-yo')||{id:Math.random().toString(36).slice(2,12),n:0,nm:'',code:'',sx:{}},G=null,cola=null,lastP='',pc=-1,ptm=-1,ordn=[],visto=0;
@@ -404,20 +413,22 @@ function movil(code){R.code=code;LS('uvas-yo',R);$('home').style.display='none';
 net=mqtt(BK['ABC'.indexOf(code[0])],base(code)+'/s',o=>{if(!o||o.v!=1||!Array.isArray(o.pl)||!o.s)return;visto=Date.now();if(G&&o.n<G.n)return;G=o;if(cola&&(o.ack||{})[R.id]>=cola.n)cola=null;ph()},u=>{$('net').style.display=u?'none':'block'});
 setInterval(()=>{if(cola)net.pub(base(R.code)+'/u',cola);if(visto&&Date.now()-visto>15000)$('net').style.display='block';else if(net.up())$('net').style.display='none'},1300);ph()}
 function ficha(me){const a=G.s.a>=0?G.s.a:G.i<0?-1:G.i==0?-1:3,c=C[me.c],seen=G.i<0?-1:G.s.k=='ev'||G.s.k=='rules'?a-1:a,dg=[0,1,2,3].filter(i=>R.sx[G.code+i]),mi=G.pl.findIndex(x=>x.id==me.id),oi=C.map((_,i)=>i).filter(i=>!G.pl.some(x=>x.c==i)).filter((_,k)=>k%G.pl.length==mi);
-return`<div class="card"><div class="own">${av(me.c)}<div><h3>${c.n}</h3><p>${c.r}. Equipo ${T[me.t]}</p></div></div></div>${c.f.slice(0,seen+1).map((f,i)=>`<div class="card"><h3>${['Tu mano','Durante el apagón','La cocina','Tu motivo'][i]}</h3><p>${f}</p>${oi.length?`<p><b>También sabes que…</b></p>${oi.map(o=>`<p>${C[o].n} ${F3[o][i]}.</p>`).join('')}`:''}</div>`).reverse().join('')}${pistas(me).map(x=>`<div class="card" style="background:${TC[me.t]};color:#22041b"><b>Pista secreta de tu equipo</b><p>${x}</p></div>`).join('')}${dg.length?`<div class="card"><h3>Cifras de la caja</h3><div class="dig">${dg.map(i=>`<div>${DG[i]}</div>`).join('')}</div></div>`:''}<div class="card"><h3>Quién eres</h3><p>${c.d}</p><p><b>Tu secreto:</b> ${c.s} Confiésalo si te preguntan por él.</p></div><div class="card"><h3>Misión secreta</h3><p>${c.m}</p><p>Que nadie lo sepa hasta el final. Vale 2 puntos.</p></div>`}
+return`<div class="card"><div class="own">${av(me.c)}<div><h3>${c.n}</h3><p>${c.r}. Equipo ${T[me.t]}</p></div></div></div>${c.f.slice(0,seen+1).map((f,i)=>`<div class="card"><h3>${['Tu mano','Durante el apagón','La cocina','Tu motivo'][i]}</h3><p>${f}</p>${oi.length?`<p><b>También sabes que…</b></p>${oi.map(o=>`<p>${C[o].n} ${F3[o][i]}.</p>`).join('')}`:''}</div>`).reverse().join('')}${pistas(me).map(x=>`<div class="card" style="background:${TC[me.t]};color:#22041b"><b>Pista secreta de tu equipo</b><p>${x}</p></div>`).join('')}${dg.length?`<div class="card"><h3>Cifras de la caja</h3><div class="dig">${dg.map(i=>`<div>${DG[i]}</div>`).join('')}</div></div>`:''}<div class="card"><h3>Quién eres</h3><p>${c.d}</p><p><b>Tu secreto:</b> ${c.s} Úsalo para hacer teatro.</p></div><div class="card"><h3>Misión secreta</h3><p>${c.m}</p><p>Que nadie lo sepa hasta el final. Vale 2 puntos.</p></div>`}
 
 const hecho=a=>G.s.a>a||(G.s.a==a&&G.s.k=='premio')||(G.i>0&&!(G.s.a>=0));
 function pistas(me){const L=[0,1,2].filter(a=>hecho(a)&&mejor(G,a,me.t)).map(a=>PT[a]);if(G.bx==me.t)L.push(PT[3]);return L.reverse()}
-function ph(force){const key=JSON.stringify(G&&[G.s,G.sub,G.turn,G.pl,G.pk,G.res,G.ac,G.rd,G.bu,G.bx,G.sf,G.pa]);if(!force&&key==lastP)return;const same=key==lastP;
+function ph(force){const key=JSON.stringify(G&&[G.s,G.sub,G.turn,G.pl,G.pk,G.res,G.ac,G.rd,G.bu,G.bx,G.sf,G.pa,G.bo,G.pre]);if(!force&&key==lastP)return;const same=key==lastP;
 const inp=document.querySelector('#ps input'),old=inp&&[inp.id,inp.value],wasTurn=ph.t;lastP=key;let h='',bar='',on=0;
 if(!G){$('ps').innerHTML='<div class="wait"><h2>Conectando con la tele…</h2><p>Si tarda, comprueba el código.</p><button id="otro">Cambiar el código</button></div>';$('br').textContent='';return}
-const me=G.pl.find(x=>x.id==R.id),s=G.s,tp=G.pl.find(x=>x.id==G.turn),my=me&&G.turn==R.id&&G.sub=='play'&&!G.pa,busy=cola?'disabled':'';
+const me=G.pl.find(x=>x.id==R.id),s=G.s,tp=G.pl.find(x=>x.id==G.turn),my=me&&G.turn==R.id&&(G.sub=='play'||G.sub=='resp')&&!G.pa,busy=cola?'disabled':'';
 if(!me&&G.i<0){bar='Elige quién eres';h=`<div class="card"><h3>Tu nombre</h3><input id="nm" maxlength="14" value="${esc(R.nm)}" placeholder="Tu nombre" autocomplete="off" style="text-transform:none"></div><h3>Personaje</h3><div class="ppl">${C.map((c,i)=>`<button data-c="${i}" class="${pc==i?'on':''}" ${G.pl.some(x=>x.c==i)?'disabled':''}>${av(i)}${c.n}</button>`).join('')}</div><h3>Equipo, de una o dos personas</h3><div class="tm">${T.map((n,t)=>{const m=mem(G,t);return`<button data-t="${t}" class="${ptm==t?'on':''}" style="background:${TC[t]};display:block" ${m.length>1?'disabled':''}>${n}<br><small>${m.length?'con '+m.map(nm).join(' y '):'libre'}</small></button>`}).join('')}</div><button class="go big" id="in" ${pc<0||ptm<0?'disabled':busy}>Entrar</button>`}
 else if(!me){bar='La partida ya ha empezado';h=`<p>Si se te cerró el juego, toca tu personaje para volver.</p><div class="ppl">${G.pl.map(p=>`<button data-cl="${p.c|0}">${av(p.c|0)}${nm(p)}</button>`).join('')}</div>`}
 else if(G.i<0){bar='¡Ya estás dentro!';h=`<div class="wait">${av(me.c)}<h2>${nm(me)}, eres ${C[me.c].n}</h2><p>Equipo ${tn(me.t)}</p><p>Mira la pantalla. La partida empieza desde allí.</p></div>`}
 else{const pa=tp&&me&&tp.id!=me.id&&tp.t==me.t&&s.t>=0,esp=`<div class="wait">${tp?av(tp.c):''}<h2>${tp?'Turno de '+nm(tp):'Mirad la tele'}</h2><p>${pa?'Es tu pareja: ayúdale en voz baja.':tp?'Tu móvil está en espera.':'Aquí no tienes que tocar nada.'}</p></div>`;
 if(my){on=1;bar='¡Te toca!';
-if(s.k=='ask')h=`<h2>Haz una pregunta</h2><p style="font-size:20px">En voz alta y a quien quieras. Cuando te respondan, pasa el turno.</p><button class="go big" id="nx" ${busy}>Ya he preguntado</button>`+ficha(me);
+if(s.k=='ask'&&G.sub=='resp'){bar='¡Te interrogan!';h=`<p>Te preguntan:</p><h2>«${QQ[G.pre.q]}»</h2><div class="card"><h3>Responde esto en voz alta</h3><p style="font-size:20px">${C[me.c].f[G.pre.q]}</p></div><p>Ponle teatro, pero no puedes mentir.</p><button class="go big" id="nx" ${busy}>Ya he respondido</button>`}
+else if(s.k=='ask'){const lib=i=>[0,1,2,3].filter(q=>q<=s.a&&!(G.bo[i]||[]).includes(q)),cs=C.map((_,i)=>i).filter(i=>!mem(G,me.t).some(x=>x.c==i)&&lib(i).length);if(!cs.includes(psel))psel=-1;
+h=`<h2>¿A quién interrogas?</h2><p>Mira en la pizarra qué falta por saber.</p><div class="ppl">${cs.map(i=>{const o=G.pl.find(x=>x.c==i);return`<button data-pc="${i}" class="${psel==i?'on':''}">${av(i)}${o?nm(o):C[i].n}</button>`}).join('')}</div>${psel>=0?`<h2>¿Qué le preguntas?</h2><div class="opt">${lib(psel).map((q,k)=>`<button data-pq="${q}" style="background:${COL[q]}" ${busy}>${QQ[q]}</button>`).join('')}</div>`:''}`}
 if(s.k=='gira')h=`<button class="go big" id="sp" style="min-height:260px" ${busy}>¡Girar la ruleta!</button>`;
 if(s.k=='spin')h=`<button class="go big" id="sp" style="min-height:260px" ${busy}>¡Girar los temas!</button>`;
 if(s.k=='see')h='<div class="wait"><h2>Memoriza la tele</h2><p>Ahora te preguntarán qué ha cambiado.</p></div>';
@@ -437,7 +448,7 @@ else{bar=G.pa?'Partida en pausa':G.sub=='res'&&G.res&&s.t==me.t?(G.res.ok?'¡Cor
 $('br').innerHTML=bar;$('br').className='bar'+(on?' go':'');$('ps').innerHTML=h;ph.t=my;
 if(old&&$(old[0]))$(old[0]).value=old[1];if(!same)scrollTo(0,0);if(my&&!wasTurn&&navigator.vibrate)try{navigator.vibrate([120,60,120])}catch(e){}
 document.querySelectorAll('canvas[data-sx]').forEach(rasca);lienzo()}
-let dcol=0,mz=[],mzk='';
+let psel=-1,dcol=0,mz=[],mzk='';
 function lienzo(){const cv=$('lz');if(!cv)return;const k=G.code+G.i;if(mzk!=k){mzk=k;mz=[];dcol=0}pinta(cv,mz);let on=0,q=[],nw=0,tm=0;
 const P=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(3),+((e.clientY-r.top)/r.height).toFixed(3)]},fl=()=>{clearTimeout(tm);tm=0;if(q.length){net.pub(base(R.code)+'/d',{p:R.id,z:q,c:dcol,nw});q=q.slice(-2);nw=0;if(!on)q=[]}};
 cv.onpointerdown=e=>{e.preventDefault();on=1;try{cv.setPointerCapture(e.pointerId)}catch(z){}const p=P(e);mz.push({c:DC[dcol],z:[...p]});q=[...p];nw=1;pinta(cv,mz);fl()};
@@ -453,7 +464,7 @@ $('ps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||b.clos
 if(b.id=='otro'){net.end();location.hash='';location.reload();return}
 if(D.c){pc=+D.c;ph(1)}if(D.t){ptm=+D.t;ph(1)}if(D.cl)send({k:'claim',c:+D.cl});
 if(b.id=='in')send({k:'join',nm:R.nm,c:pc,t:ptm});if(b.id=='go')send({k:'start'});if(b.id=='nx')send({k:'next'});if(b.id=='sp')send({k:'spin'});
-if(D.cc){dcol=+D.cc;ph(1)}if(D.h)send({k:'hit',c:+D.h});if(b.id=='bd'){mz=[];pinta($('lz'),mz);net.pub(base(R.code)+'/d',{p:R.id,z:[],cl:1})}
+if(D.pc){psel=+D.pc;ph(1)}if(D.pq){const c=psel;psel=-1;send({k:'pre',c,q:+D.pq})}if(D.cc){dcol=+D.cc;ph(1)}if(D.h)send({k:'hit',c:+D.h});if(b.id=='bd'){mz=[];pinta($('lz'),mz);net.pub(base(R.code)+'/d',{p:R.id,z:[],cl:1})}
 if(D.v)send({k:'ans',v:+D.v});if(D.b)send({k:'buy',v:+D.b});if(D.m)send({k:'mis',v:+D.m});
 if(D.o){const i=+D.o;ordn=ordn.includes(i)?ordn.filter(x=>x!=i):[...ordn,i];ph(1)}if(b.id=='od'){ordn=[];ph(1)}if(b.id=='oe'){const v=ordn;ordn=[];send({k:'ans',v})}
 if(D.a){const[j,i]=D.a.split(',').map(Number);send({k:'acc',j,i})}if(b.id=='rd')send({k:'rdy'})};
@@ -462,7 +473,7 @@ $('ps').addEventListener('submit',e=>{e.preventDefault();if(cola)return;const i=
 /* ---- entrada ---- */
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(H||net))wake()});
-const big=matchMedia('(min-width:900px)').matches,hs=location.hash.slice(1).toUpperCase(),okc=c=>/^[ABC][A-Z]{4}$/.test(c),viejo=LS('uvas-host2');
+const big=matchMedia('(min-width:900px)').matches,hs=location.hash.slice(1).toUpperCase(),okc=c=>/^[ABC][A-Z]{4}$/.test(c),viejo=LS('uvas-host3');
 if(okc(hs))movil(hs);
 else{$('hc').hidden=big;$('bp').textContent=big?'Empezar partida':'Entrar a jugar';$('bt').textContent=big?'Entrar como jugador':'Usar como pantalla principal';
 if(okc(R.code||''))$('hc').value=R.code;
