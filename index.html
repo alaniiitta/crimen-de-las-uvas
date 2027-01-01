@@ -135,6 +135,7 @@ button[disabled]{opacity:.35;cursor:default}
 .ltr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ltr b{background:#fff1e6;color:#22041b;border-radius:10px;min-width:1.5em;padding:.15em .25em;text-align:center;font:400 clamp(28px,5.5vw,84px)/1.15 Limelight,serif}
 .em{font-size:clamp(44px,8vw,120px);text-align:center;line-height:1.2}.lad{width:min(30vh,44vw);margin:auto}.mol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;touch-action:none}.mol button{aspect-ratio:1;padding:4px;min-height:0;background:var(--up);touch-action:none}.mol svg{width:100%;height:100%;pointer-events:none}
 .ex{padding:8px 0;border-top:1px solid #ffffff22;font-size:15px;line-height:1.4}.ex .av{width:48px}.fue{opacity:.6}.ppl small{font-weight:600;opacity:.8}
+#lk{display:grid;gap:12px}#lk p{text-align:center;font-weight:800;color:var(--g);font-size:1.2em}#lk.hid svg{visibility:hidden}#lk.hid{background:var(--deep);border-radius:14px}
 [hidden]{display:none!important}
 </style>
 <main id="tv"><header><h3 id="hd">El crimen de las uvas</h3><div class="row" style="flex-wrap:nowrap"><div class="pts" id="pt"></div><button id="sal">Salir</button></div></header><section id="ts"></section><div id="gd"></div></main>
@@ -222,7 +223,7 @@ cab:{t:'Corta el cable',s:50,p:3,h:'Cuatro cables y tres pistas. Solo uno cumple
 ana:{t:'Letras revueltas',s:45,p:2,h:'Una palabra del crimen tiene las letras desordenadas. Escríbela bien. Vale 2 puntos.'},
 emo:{t:'Refranes en emojis',s:35,p:2,h:'¿Qué refrán esconden los emojis? Vale 2 puntos.'},
 top:{t:'Atrapa al ladrón',s:45,p:2,h:'El ladrón aparece y desaparece en tu móvil. Tócalo 10 veces en 15 segundos, sin tocar a los inocentes. Vale 2 puntos.'},
-lla:{t:'Las cuatro llaves',s:40,p:3,h:'En tu turno saldrá una cerradura. Elige la única llave que encaja. Vale 3 puntos.'},
+lla:{t:'Las cuatro llaves',s:40,p:3,h:'La cerradura de muestra se esconde a los 10 segundos: memorízala y elige la única llave que encaja. Vale 3 puntos.'},
 dib:{t:'Retrato robot',s:75,p:2,h:'Quien tenga el turno dibuja en su móvil y sale en la tele. Los demás equipos lo gritan. Quien acierte gana 2 puntos y quien dibuja, otros 2. ¡Nada de letras!'},
 };
 const DW=['Lupa','Esposas','Huella','Caja fuerte','Llave','Candado','Ladrón','Detective','Cárcel','Turrón','Uvas','Copa de cava','Candelabro','Fantasma','Gato negro','Coche de policía','Reloj','Sombrero','Diploma','Botella','Mayordomo','Chimenea','Linterna','Tarta','Médico','Avión','Bola de cristal','Gorro de cocinero','Árbol de Navidad','Bigote','Zapato','Paraguas','Escalera','Araña','Murciélago','Guitarra','Tren','Helado','Corona','Globo','Maleta','Serpiente','Pirata','Cámara de fotos','Velero','Castillo','Ratón','Espejo'],DC=['#22041b','#d0506a','#2f6fb0','#4c8a2b'];
@@ -368,7 +369,7 @@ if(s.x=='top')return{x:'¡Atrapa al ladrón!',g:`<div class="lad">${ladron}</div
 if(s.x=='hue')return{x:HQ[v][1]+'. ¿De quién es?',g:`<div style="width:min(44vh,60vw);margin:auto">${huella(HQ[v][0],v%2)}</div>`,c:HQ[v][0],r:C[HQ[v][0]].n,p};
 if(s.x=='esc')return{x:'¿Qué ha cambiado?',g:sala({[EQ[v][0]]:1,h:50}),o:EQ[v][1],c:EQ[v][2],p};
 if(s.x=='men')return{x:MQ[v][0]+' declara. ¿Cuál es la mentira?',o:MQ[v][1],c:MQ[v][2],r:MQ[v][3],p};
-if(s.x=='lla')return{x:v%2?'La cerradura está del revés. ¿Qué llave entra?':'¿Qué llave encaja?',g:lock(LQ[v][0][LQ[v][1]],v%2),ks:LQ[v][0],c:LQ[v][1],r:'La llave '+'ABCD'[LQ[v][1]],p};
+if(s.x=='lla')return{x:v%2?'La cerradura está del revés. ¿Qué llave entra?':'¿Qué llave encaja?',g:`<div id="lk">${lock(LQ[v][0][LQ[v][1]],v%2)}<p id="lkt"></p></div>`,ks:LQ[v][0],c:LQ[v][1],r:'La llave '+'ABCD'[LQ[v][1]],p};
 if(s.x=='cif')return{x:'¿Qué palabra es?',g:`<div class="cf">${PAL.map((w,i)=>`<span class="wd" style="opacity:${i==v?1:.4}">${i!=v&&!(G.cw||[]).includes(i)?'':i!=v?`<b style="font:400 min(5vw,9vh)/1 Limelight">${w}</b>`:[...w].map(c=>sym(ABC.indexOf(c))).join('')}</span>`).join('')}</div>`,c:PAL[v],r:'La palabra es '+PAL[v],p};
 return{x:'Ordenad los trozos de la nota',g:`<div class="frg" style="max-width:26em;margin:auto;width:100%">${MIX[v].map(i=>`<button disabled style="opacity:1" class="f${i%3}">${NT[v][i]}</button>`).join('')}</div>`,c:0,r:'«'+NT[v].join(' ')+'»',p}}
 const tag=(s,G)=>{const p=G.pk;return(s.x=='tri')&&p?TP[p.tp]+' · '+LV[lvl(p)-1]+' · '+pts(lvl(p)):X[s.x]&&X[s.x].p?pts(X[s.x].p):''};
@@ -444,7 +445,7 @@ $('home').style.display='none';$('tv').style.display='grid';H=re||nueva();wake()
 const conecta=b=>{if(net)net.end();if(!re)H.code='ABC'[b]+Array.from({length:4},()=>'BCDFGHJKLMNPQRSTVWXZ'[rnd(20)]).join('');let ok=false;
 net=mqtt(BK[b],base(H.code)+'/+',(o,t)=>t.endsWith('/u')?accion(o):t.endsWith('/d')?tinta(o):0,u=>{$('net').style.display=u?'none':'block';if(u){ok=true;pubs()}});if(!re)setTimeout(()=>{if(!ok)conecta((b+1)%3)},7000);tv()};
 conecta(re?'ABC'.indexOf(H.code[0]):0);if(re&&H.at){H.at=Date.now()+Math.max(5000,H.at-(H.sv||H.at));H.pa=1;trz=LS('uvas-tinta')||[]}
-let last=Date.now(),hb=0;tick=setInterval(()=>{const n=Date.now();if(H.pa)H.at+=n-last;last=n;if(!H.at&&$('tm'))$('tm').textContent='';if(n-(H.sv||0)>1000){H.sv=n;LS('uvas-host3',H);if(H.s.x=='dib')LS('uvas-tinta',trz)}if(H.at){const l=Math.max(0,Math.ceil((H.at-n)/1000));if($('tm'))$('tm').textContent=H.sub=='res'?'':l>60?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):l;if(!H.pa&&n>=H.at&&net.up())timeout()}if(H.ne==1&&net.up())maquina(n);if(n-hb>4000){hb=n;const{plan,used,...o}=H;net.pub(base(H.code)+'/s',o,true)}},250)}
+let last=Date.now(),hb=0;tick=setInterval(()=>{const n=Date.now();if(H.pa)H.at+=n-last;last=n;if(!H.at&&$('tm'))$('tm').textContent='';if(n-(H.sv||0)>1000){H.sv=n;LS('uvas-host3',H);if(H.s.x=='dib')LS('uvas-tinta',trz)}if($('lk')){const q=Math.ceil((H.at-n)/1000)-X.lla.s+10,hid=H.sub=='play'&&q<=0;$('lk').classList.toggle('hid',hid);$('lkt').textContent=H.sub!='play'?'':hid?'¡Escondida! ¿Te acuerdas?':'Se esconde en '+Math.min(10,q)}if(H.at){const l=Math.max(0,Math.ceil((H.at-n)/1000));if($('tm'))$('tm').textContent=H.sub=='res'?'':l>60?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):l;if(!H.pa&&n>=H.at&&net.up())timeout()}if(H.ne==1&&net.up())maquina(n);if(n-hb>4000){hb=n;const{plan,used,...o}=H;net.pub(base(H.code)+'/s',o,true)}},250)}
 const lista=G=>teams(G).length>=(G.ne==1?1:2);
 const guia=(G,s,p)=>{const w=p?`${nm(p)}, `:'',pair=p&&mem(G,p.t).length>1;
 if(s.k=='lobby')return lista(G)?'¿Estáis todos? Pulsad «Empezar» en esta pantalla.':G.pl.length?'Esperando jugadores. Falta al menos otro equipo.':'Escanead el código con la cámara del móvil para entrar.';
