@@ -265,6 +265,7 @@ button.go{background:linear-gradient(#d8bb7c,#bf9f5c)!important;color:#1a160d!im
 .osc.o2{background:radial-gradient(#5d5546,#221e18)}.zoo{inset:6%;animation:zoo 13s cubic-bezier(.5,0,.8,.6) both}@keyframes zoo{from{transform:scale(7)}to{transform:scale(1)}}.osc.fin .som,.osc.fin .zoo{animation:none}
 .osc.o3 .oim img{width:100%;height:100%;object-fit:cover}.vel{position:absolute;inset:-60%;background:radial-gradient(circle at 50% 50%,#ffb54a22 0,#1a0c0455 4.5%,#050505f2 10%,#050505 13%);animation:vel 13s ease-in-out both}@keyframes vel{0%{transform:translate(-19%,16%)}25%{transform:translate(15%,17%)}50%{transform:translate(17%,-12%)}75%{transform:translate(-14%,-9%)}100%{transform:translate(0,2%) scale(1.9)}}
 .osc.o4{max-width:min(100%,calc(100dvh - 412px))!important}.osc.o4 .som{inset:3%}.osc.o4+.ob4 button{height:112px;padding:4px}.osc.o4+.ob4 img{height:104px}
+.gui{min-height:42px;display:block;margin:7px 0!important;line-height:1.4!important}.gui .rc{display:inline-grid;vertical-align:-3px;width:19px;height:19px}
 [hidden]{display:none!important}
 </style>
 <main id="tv"><header><h3 id="hd">El crimen de las uvas</h3><div class="row" style="flex-wrap:nowrap"><div class="pts" id="pt"></div><button id="sal">Salir</button></div></header><section id="ts"></section><div id="gd"></div></main>
@@ -404,7 +405,7 @@ osc:{t:'Relámpagos',s:16,p:1,h:'Ocho rondas a oscuras. Mira bien y toca la imag
 caz:{t:'La persecución',s:9,p:1,h:'Ocho rondas a toda velocidad. Atrapa a quien huye, sigue una cara que cambia de sitio o encuentra lo que está al revés. Un solo intento. En cuanto alguien acierta, al resto le quedan 2 segundos. Cada acierto vale 1 punto, y el primero se lleva otro.'},
 lin:{t:'Con la linterna',s:18,p:1,h:'Ocho rondas. Busca a oscuras, con la linterna, el objeto que te piden. Cada acierto vale 1 punto, y el primero se lleva otro.'},
 mem:{t:'Memoria de testigo',s:20,p:1,h:'Ocho rondas. Mira bien la estantería, porque se apaga la luz. Después tendrás que decir qué ha cambiado. Cada acierto vale 1 punto, y el primero se lleva otro.'},
-ven:{t:'El veneno',s:240,p:6,h:'Seis copas y tres reactivos. Echa gotas, fíjate en el color y averigua qué había en cada copa. Solo tienes 12 gotas.'},
+ven:{t:'El veneno',s:240,p:6,h:'Echa una gota en cada copa, mira el color y busca el frasco que tiene ese mismo color. Si hay varios, echa otra gota. Tienes 12 gotas, dos por copa.'},
 esp:{t:'El espejo empañado',s:210,p:6,h:'Hay seis huellas debajo del vaho. Límpialo con el dedo y averigua de quién es cada una.'},
 mes:{t:'La foto de la cena',s:180,p:6,h:'Dos fotos de la misma mesa: una durante la cena y otra después del apagón. Alguien ha tocado seis cosas. Encuéntralas: cada una te dice algo de quien se sentaba ahí. Quien más encuentre elige un premio.'},
 cta:{t:'Las cartas sin firma',s:240,p:6,h:'La víctima guardaba cuatro cartas sin firmar. En el libro de visitas está la letra de todos. Compáralas y averigua quién escribió cada una: así sabrás qué tenía con la víctima.'},
@@ -646,7 +647,11 @@ if(s.x=='cta'||s.x=='esp')D.c.forEach((c,i)=>{const k=a[i]===c;q.push(k);if(k)da
 if(s.x=='ven')D.c.forEach((c,i)=>{const k=a[i]===c;q.push(k);if(k)dat.push(D.Q[i])});
 if(s.x=='lab'){const[x,y,z]=D.c,t=[a[2],a[3]].filter((e,i,l)=>z.includes(e)&&l.indexOf(e)==i);q.push(a[0]===x,a[1]===y,t.includes(z[0]),t.includes(z[1]));[x,y,...z].forEach((c,i)=>{if(q[i])dat.push(c)})}
 return{q,n:q.filter(Boolean).length,tot:q.length,dat}}
-let gtV={k:'',i:-1,t:0};const SUST=['Nada','Somnífero','Arsénico','Cianuro','Belladona','Cicuta'],REAC=['Gotero 1','Gotero 2','Gotero 3'],COLR=['azul','verde','rojo'],nadaV=0,gotas=h=>Array.isArray(h.g)?h.g:[[],[],[],[],[],[]];
+let gtV={k:'',i:-1,t:0};const SUST=['Sin veneno','Somnífero','Arsénico','Cianuro','Belladona','Cicuta'],REAC=['Gotero 1','Gotero 2','Gotero 3'],COLR=['azul','verde','rojo'],nadaV=0,gotas=h=>Array.isArray(h.g)?h.g:[[],[],[],[],[],[]];
+/* veneno: la frase dice siempre cuál es el siguiente paso */
+const guiaV=(D,g,k,a,q)=>{const n=C[D.Q[k]].n.split(' ')[0],x=D.S[D.c[k]],pt=r=>`<i class="rc c${x[r]}">${r+1}</i>`,L=[...g].sort();if(a>=0)return`Copa de <b>${n}</b>: ${SUST[a].toLowerCase()}. Toca otra copa.`;
+if(!L.length)return q?`Echa una gota en la copa de <b>${n}</b> y mira el color. Quedan ${q}.`:`No quedan gotas. Elige un frasco para <b>${n}</b>.`;
+const v=D.S.filter(s=>L.every(r=>s[r]==x[r])).length;return`Busca abajo el frasco con ${L.map(pt).join(' y ')}. ${v==1?'Solo hay uno: tócalo.':q?`Hay ${v}: echa otra gota.`:`Hay ${v}: elige uno.`}`};
 /* huellas dactilares: arco, lazo a un lado, lazo al otro y espiral; con cicatriz o sin ella */
 const HUE=[],huelF=n=>{if(HUE[n])return HUE[n];const ti=n%4,ci=n>3,W=132,Hh=176,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const x=cv.getContext('2d'),I=x.createImageData(W,Hh);let z=n*991+7;const az=()=>(z=(z*16807+11)%2147483647)/2147483647,ph=[az()*6,az()*6,az()*6];
 for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const u=(i-W/2)/(W/2),v=(j-Hh/2)/(W/2),U=u+.03*Math.sin(v*5+ph[0]),V=v+.03*Math.sin(u*6+ph[1]);let f;if(ti==0)f=(V+.62*Math.exp(-U*U/.16)*Math.max(0,1-Math.abs(V-.25)*.75))*7.5;else if(ti==3)f=Math.hypot(U*1.12,(V+.1)*.86)*7.5+Math.atan2(V+.1,U)/6.283;else{const s=ti==1?-1:1,dx=s*.52,dy=.85,X=U+s*-.06,Y=V+.22,q=Math.max(0,X*dx+Y*dy);f=Math.hypot(X-q*dx,Y-q*dy)*7.5+.5}
@@ -716,7 +721,7 @@ if(s.x=='mes'){nf=a.filter(x=>x<0).length;const M=a.filter(x=>x>=0).map(x=>[x,'p
 if(s.x=='ven'){nf=a.filter(x=>x<0).length;const g=gotas(h),q=12-g.flat().length,k=Math.min(h.t,5),pt=0;
 const pn=(r,c)=>`<i class="rc c${c}" title="${REAC[r]}: ${COLR[c]}">${r+1}</i>`,cae=gtV.k==G.code+'-'+G.i&&Date.now()-gtV.t<700?gtV.i:-1;
 H1=`<div class="cps">${D.Q.map((c,i)=>{const u=g[i][g[i].length-1],u0=g[i][g[i].length-2],co=z=>z===undefined?0:D.S[D.c[i]][z]+1;return`<button data-vg="${i}" class="${k==i?'on':''}"><span class="vas">${cae==i?`<img alt="" src="fotos/v${co(u0)}.webp"><img alt="" class="nvo" src="fotos/v${co(u)}.webp"><i class="gta"></i>`:`<img alt="" src="fotos/v${co(u)}.webp">`}${a[i]>=0?`<img alt="" class="fq" src="fotos/q${a[i]}.webp">`:''}</span><b>${C[c].n.split(' ')[0]}</b><em>${[0,1,2].map(r=>g[i].includes(r)?pn(r,D.S[D.c[i]][r]):`<i class="rc">${r+1}</i>`).join('')}</em></button>`}).join('')}</div>
-<div class="gts">${REAC.map((n,r)=>`<button data-vr="${r}" ${dis||(q<1||g[k].includes(r)?'disabled':'')}><img alt="" src="fotos/g${r}.webp">${n}</button>`).join('')}</div><p class="pmo">¿Qué tenía la copa de <b>${C[D.Q[k]].n.split(' ')[0]}</b>? ${q==1?'Queda 1 gota.':'Quedan '+q+' gotas.'}</p>
+<div class="gts">${REAC.map((n,r)=>`<button data-vr="${r}" ${dis||(q<1||g[k].includes(r)?'disabled':'')}><img alt="" src="fotos/g${r}.webp">${n}</button>`).join('')}</div><p class="pmo gui">${guiaV(D,g[k],k,a[k],q)}</p>
 <div class="tbv">${D.S.map((x,i)=>`<button data-vs="${i}" class="${a[k]===i?'on':''}" ${dis}><img alt="" src="fotos/q${i}.webp"><span><b>${SUST[i]}</b><em>${x.map((c,r)=>pn(r,c)).join('')}</em></span></button>`).join('')}</div>`}
 if(s.x=='esp'){nf=a.filter(x=>x<0).length;const g=h.g||0,k=h.t,vis=i=>g>>i&1||an,nv=[0,1,2,3,4,5].filter(i=>vis(i)).length;
 H1=`<p class="pmo">${nv<6?'Limpia el vaho con el dedo. '+(nv==5?'Falta 1 huella.':'Faltan '+(6-nv)+' huellas.'):'Toca una huella y di de quién es.'}</p><div class="esj"><div class="gl">${D.c.map((c,i)=>`<div class="hu ${vis(i)?'vi':''} ${k==i&&vis(i)?'on':''}" style="left:${D.p[i][0]}%;top:${D.p[i][1]}%"><img alt="" src="${huelF(D.T.indexOf(c))}" style="transform:rotate(${D.p[i][2]}deg)">${vis(i)?a[i]>=0?av(a[i]):`<u>${i+1}</u>`:''}</div>`).join('')}${an?'':'<canvas data-va="1"></canvas>'}</div></div>
@@ -753,7 +758,7 @@ pue:['s_Pasillo','Pasillo','Cada puerta guarda la hora a la que se abre, pero no
 cta:['s_Estudio','Estudio','Cuatro cartas sin firma. Compara la letra con la de los sospechosos y averigua quién las escribió.',()=>'Sabrás qué tenía cada persona con la víctima.'],
 lin:['s_Bodega','Bodega','Mueve la linterna con el dedo. Cuando veas lo que te piden, tócalo. Solo tienes un intento.',()=>'Un punto por acierto y otro para el primero. Quien gane elige un premio.'],
 mem:['s_Trastero','Trastero','Memoriza la estantería antes de que se apague la luz. Después di qué falta, qué es nuevo o dónde estaba algo.',()=>'Un punto por acierto y otro para el primero. Quien gane elige un premio.'],
-ven:['s_Cocina','Cocina','Alguien echó algo en las copas. Usa los reactivos, compara los colores con la tabla y di qué había en cada una.',()=>'Sabrás quién tiene coartada.'],
+ven:['s_Cocina','Cocina','Echa una gota en una copa y mira de qué color se pone. Busca abajo el frasco que tiene ese mismo color. Si hay varios, echa otra gota.',()=>'Sabrás quién tiene coartada.'],
 esp:['s_Bano','Baño','Limpia el vaho del espejo con el dedo. Aparecerán seis huellas: compáralas con las de los sospechosos.',()=>'Rasgos de las personas que aciertes.'],
 mes:['s_Comedor','Comedor','Dos fotos de la misma mesa, antes y después del crimen. Toca las seis cosas que han cambiado.',()=>'Un rasgo de quien se sentaba ahí. Y quien más encuentre, un premio.'],
 osc:['s_Luces','Cuadro de luces','Un relámpago, una sombra, un detalle… Mira bien y toca la imagen correcta. Solo tienes un intento.',()=>'Un punto por acierto y otro para el primero. Quien gane elige un premio.'],
